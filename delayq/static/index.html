@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可持久化延迟任务中间件 · 竞态时序演示</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <h1>可持久化延迟任务中间件</h1>
+  <p class="sub">SQLite 持久化 · 可调虚拟时钟 · 两种调度队列（最小堆惰性删除 / 时间轮即时摘除）· 版本围栏拦截旧计划</p>
+</header>
+
+<main>
+  <!-- 时钟与全局控制 -->
+  <section class="card">
+    <h2>① 虚拟时钟与队列</h2>
+    <div class="clock-row">
+      <div class="clock-now">
+        <span class="label">当前虚拟时间</span>
+        <strong id="clock-now">—</strong>
+        <span id="clock-mode" class="badge">暂停</span>
+      </div>
+      <div class="controls">
+        <button data-act="clock-start">运行 ×1</button>
+        <button data-act="clock-pause">暂停</button>
+        <input id="step-sec" type="number" value="1" min="1" style="width:70px">
+        <button data-act="clock-advance">步进(秒)</button>
+        <button data-act="clock-reset">回到起点</button>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="label">调度队列：</span>
+      <label><input type="radio" name="queue" value="heap"> 最小堆 + 惰性删除</label>
+      <label><input type="radio" name="queue" value="wheel"> 时间轮 + 索引即时摘除</label>
+      <button data-act="switch-queue">切换队列（不丢数据，从 DB 重建）</button>
+      <button data-act="restart" class="warn">模拟进程重启</button>
+      <button data-act="reset" class="danger">清空重置演示</button>
+    </div>
+  </section>
+
+  <!-- 预约与任务表 -->
+  <section class="card">
+    <h2>② 预约 / 改期 / 取消 / 领取 / 执行</h2>
+    <div class="controls">
+      <input id="new-name" placeholder="任务名（payload.name）" value="示例任务" style="width:180px">
+      <input id="new-delay" type="number" value="10" min="1" style="width:90px">
+      <span class="hint">秒后触发</span>
+      <button data-act="schedule" class="primary">预约任务</button>
+      <button data-act="claim">领取一个到期任务</button>
+      <button data-act="tick">手动 tick（到期扫描）</button>
+    </div>
+    <div class="table-wrap">
+      <table id="task-table">
+        <thead><tr>
+          <th>任务 ID</th><th>payload</th><th>计划触发</th><th>版本</th>
+          <th>状态</th><th>租约截止</th><th>结果</th><th>操作</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 指标 -->
+  <section class="card">
+    <h2>③ 队列指标（可验证的取舍证据）</h2>
+    <div id="metrics" class="metrics-grid"></div>
+  </section>
+
+  <!-- 时序泳道 -->
+  <section class="card">
+    <h2>④ 竞态时序：预约 → 改期/取消 → 领取 → 执行（按实际虚拟时间）</h2>
+    <p class="hint">每条泳道是一个任务，事件按真实发生顺序排列；被拦截的旧计划以虚线描边标出。</p>
+    <div id="lanes"></div>
+    <details>
+      <summary>原始事件日志（含拦截原因与清理延迟）</summary>
+      <div class="table-wrap">
+        <table id="event-table">
+          <thead><tr><th>#</th><th>虚拟时刻</th><th>任务</th><th>事件</th><th>细节</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 场景 -->
+  <section class="card">
+    <h2>⑤ 一键场景（确定性脚本）</h2>
+    <div class="controls" id="scenario-btns"></div>
+    <div id="scenario-narrative" class="narrative hidden"></div>
+  </section>
+
+  <!-- 基准对比 -->
+  <section class="card">
+    <h2>⑥ 两种队列同负载对比与选择依据</h2>
+    <button data-act="benchmark" class="primary">运行确定性基准（同随机种子 × 两种结构）</button>
+    <div id="benchmark"></div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

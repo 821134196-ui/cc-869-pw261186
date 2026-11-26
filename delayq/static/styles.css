@@ -1,0 +1,115 @@
+:root {
+  --bg: #0f1420;
+  --card: #181f2e;
+  --card2: #1f2839;
+  --line: #2b364c;
+  --text: #e6ebf5;
+  --muted: #8b97ad;
+  --accent: #4f8cff;
+  --green: #3ecf8e;
+  --amber: #f5b14c;
+  --red: #f26072;
+  --purple: #a78bfa;
+  --cyan: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+header { padding: 22px 28px 8px; }
+header h1 { margin: 0 0 6px; font-size: 22px; }
+.sub { color: var(--muted); margin: 0; }
+main { padding: 12px 28px 48px; max-width: 1280px; margin: 0 auto; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 18px; margin: 16px 0;
+}
+.card h2 { font-size: 15px; margin: 0 0 12px; color: var(--accent); }
+.clock-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.clock-now { display: flex; align-items: baseline; gap: 10px; }
+.clock-now strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.label { color: var(--muted); font-size: 13px; }
+.hint { color: var(--muted); font-size: 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button {
+  background: var(--card2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: 13px;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.warn { border-color: var(--amber); color: var(--amber); }
+button.danger { border-color: var(--red); color: var(--red); }
+input {
+  background: var(--card2); border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 7px 10px; font-size: 13px;
+}
+.badge {
+  padding: 2px 9px; border-radius: 999px; font-size: 12px;
+  background: var(--line); color: var(--muted);
+}
+.badge.run { background: rgba(62,207,142,.18); color: var(--green); }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; }
+td.wrap { white-space: normal; max-width: 260px; }
+.state { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+.state-SCHEDULED { background: rgba(79,140,255,.18); color: var(--accent); }
+.state-READY { background: rgba(56,189,248,.18); color: var(--cyan); }
+.state-CLAIMED { background: rgba(245,177,76,.18); color: var(--amber); }
+.state-EXECUTING { background: rgba(167,139,250,.2); color: var(--purple); }
+.state-SUCCEEDED { background: rgba(62,207,142,.18); color: var(--green); }
+.state-FAILED, .state-CANCELED { background: rgba(242,96,114,.16); color: var(--red); }
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.metric {
+  background: var(--card2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 12px;
+}
+.metric .k { color: var(--muted); font-size: 12px; }
+.metric .v { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.metric .v.good { color: var(--green); }
+.metric .v.bad { color: var(--red); }
+/* 泳道 */
+.lane { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: start; margin-bottom: 10px; }
+.lane-head { font-size: 12px; color: var(--muted); padding-top: 6px; word-break: break-all; }
+.lane-track {
+  position: relative; min-height: 42px; background: var(--card2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.evt {
+  padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.evt small { display: block; font-weight: 400; color: var(--muted); font-size: 10px; }
+.evt-SCHEDULE { background: rgba(79,140,255,.18); color: var(--accent); }
+.evt-RESCHEDULE { background: rgba(56,189,248,.18); color: var(--cyan); }
+.evt-CANCEL, .evt-CANCEL_REJECTED { background: rgba(242,96,114,.16); color: var(--red); }
+.evt-DUE { background: rgba(56,189,248,.15); color: var(--cyan); }
+.evt-STALE_INTERCEPTED {
+  background: transparent; color: var(--amber);
+  border: 1px dashed var(--amber);
+}
+.evt-CLAIM { background: rgba(245,177,76,.18); color: var(--amber); }
+.evt-START, .evt-EXECUTING { background: rgba(167,139,250,.2); color: var(--purple); }
+.evt-COMPLETE { background: rgba(62,207,142,.18); color: var(--green); }
+.evt-LEASE_RECOVERED, .evt-WORKER_LOST { background: rgba(242,96,114,.14); color: var(--red); }
+.evt-RESET, .evt-QUEUE_SWITCH { background: var(--line); color: var(--muted); }
+.arrow { color: var(--muted); align-self: center; }
+.narrative {
+  margin-top: 12px; background: var(--card2); border-left: 3px solid var(--accent);
+  border-radius: 6px; padding: 10px 14px;
+}
+.narrative ol { margin: 6px 0; padding-left: 20px; }
+.hidden { display: none; }
+.bench-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 900px) { .bench-grid { grid-template-columns: 1fr; } }
+.bench-col { background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.bench-col h3 { margin: 0 0 8px; font-size: 14px; }
+.bench-col.win { border-color: var(--green); }
+.verdict {
+  margin-top: 12px; padding: 10px 14px; border-radius: 8px;
+  background: rgba(79,140,255,.12); border: 1px solid var(--accent);
+}
+code { background: var(--card2); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
